@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Thi Trắc Nghiệm Lịch Sử Đảng — SP1039 &amp; SP1009</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <button type="button" class="brand" id="btnHomeLogo" aria-label="Về trang chủ">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+            <path d="M9 7h6"/>
+            <path d="M9 11h6"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Lịch Sử Đảng Quiz</strong>
+          <small>SP1039 &amp; SP1009 • ĐH Bách Khoa</small>
+        </span>
+      </button>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn-ghost btn-sm" id="btnNavHome">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Trang chủ</span>
+        </button>
+        <button type="button" class="btn-ghost btn-sm" id="btnNavFlashcards">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="14" x="3" y="5" rx="2"/><path d="M7 9h10"/><path d="M7 13h6"/></svg>
+          <span>Flashcard Q&amp;A</span>
+        </button>
+        <button type="button" class="icon-btn" id="btnThemeToggle" aria-label="Đổi giao diện sáng/tối" title="Đổi giao diện sáng/tối">
+          <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content" id="appRoot">
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <section id="viewHome" class="view">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">Tổng hợp đầy đủ 6 file đề thi Google Drive</span>
+          <h1>Ôn thi Trắc nghiệm Lịch sử Đảng theo từng phần &amp; Trộn đề tổng hợp</h1>
+          <p class="hero-desc">
+            Luyện chắc từng bộ đề gốc trước, sau đó bước vào phần <strong>Trộn Đề Tổng Hợp</strong> ở cuối với chế độ xáo câu hỏi, xáo đáp án và bấm giờ 50 phút như thi thật.
+          </p>
+        </div>
+        <div class="hero-stats" id="heroStats">
+          <div class="stat-box">
+            <span class="stat-val" id="statTotalMcq">249</span>
+            <span class="stat-lbl">Câu trắc nghiệm</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val" id="statUniqueMcq">—</span>
+            <span class="stat-lbl">Câu không trùng</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val" id="statFlashcards">321</span>
+            <span class="stat-lbl">Thẻ Flashcard Q&amp;A</span>
+          </div>
+          <div class="stat-box stat-box-accent">
+            <span class="stat-val" id="statWrongCount">0</span>
+            <span class="stat-lbl">Câu cần ôn lại</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wrong questions quick retry banner -->
+      <div id="wrongBankBanner" class="banner-wrong" hidden>
+        <div class="banner-wrong-text">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+          <span>Bạn đang có <strong id="wrongBannerCount">0</strong> câu đã làm sai được lưu tự động để ôn lại.</span>
+        </div>
+        <div class="banner-wrong-actions">
+          <button type="button" class="btn-danger btn-sm" id="btnRetryWrongBank">Luyện lại câu sai</button>
+          <button type="button" class="btn-ghost btn-sm" id="btnClearWrongBank">Xóa danh sách</button>
+        </div>
+      </div>
+
+      <!-- Part 1: Individual Sections -->
+      <div class="section-heading">
+        <div>
+          <h2>Phần 1 — Luyện theo từng bộ đề (Sections)</h2>
+          <p>Mỗi section tương ứng với một bộ đề gốc trong thư mục Drive. Chọn <strong>Luyện tập</strong> (xem đáp án ngay) hoặc <strong>Thi thử</strong> (chấm điểm cuối bài).</p>
+        </div>
+      </div>
+
+      <div class="sections-grid" id="sectionsGrid">
+        <!-- Rendered by app.js -->
+      </div>
+
+      <!-- Part 2: Final Mixed Quiz Builder -->
+      <div class="section-heading" style="margin-top: 2.5rem;">
+        <div>
+          <h2>Phần 2 — Trộn đề tổng hợp (Final Mix)</h2>
+          <p>Gộp tất cả các section bạn muốn, tự động xáo thứ tự câu hỏi và đáp án A/B/C/D để kiểm tra năng lực thực tế.</p>
+        </div>
+      </div>
+
+      <div class="mix-card" id="mixBuilderCard">
+        <div class="mix-grid">
+          <div class="mix-col">
+            <h3 class="mix-subhead">1. Chọn các bộ đề muốn trộn</h3>
+            <div class="mix-sources" id="mixSourcesList">
+              <!-- Checkboxes rendered by app.js -->
+            </div>
+            <div class="mix-toggles">
+              <label class="toggle-row">
+                <input type="checkbox" id="optDedupe" checked />
+                <span>Tự động lọc câu hỏi trùng lặp giữa các đề</span>
+              </label>
+              <label class="toggle-row">
+                <input type="checkbox" id="optShuffleQ" checked />
+                <span>Xáo trộn thứ tự câu hỏi</span>
+              </label>
+              <label class="toggle-row">
+                <input type="checkbox" id="optShuffleOpts" checked />
+                <span>Xáo trộn thứ tự đáp án A / B / C / D</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="mix-col mix-col-right">
+            <h3 class="mix-subhead">2. Cấu hình bài làm</h3>
+            <div class="field-group">
+              <label class="field-label">Số lượng câu hỏi (<span id="mixAvailableCount">249</span> câu khả dụng)</label>
+              <div class="pill-group" id="mixCountPills">
+                <button type="button" class="pill" data-count="20">20 câu</button>
+                <button type="button" class="pill active" data-count="40">40 câu (Chuẩn thi)</button>
+                <button type="button" class="pill" data-count="60">60 câu</button>
+                <button type="button" class="pill" data-count="100">100 câu</button>
+                <button type="button" class="pill" data-count="9999">Tất cả</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">Chế độ làm bài</label>
+              <div class="pill-group" id="mixModePills">
+                <button type="button" class="pill active" data-mode="practice">Luyện tập (Hiện đáp án ngay)</button>
+                <button type="button" class="pill" data-mode="exam">Thi thử (50 phút • Nộp mới chấm)</button>
+              </div>
+            </div>
+
+            <div class="mix-cta">
+              <button type="button" class="btn-primary btn-lg" id="btnStartMixed">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" x2="21" y1="20" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" x2="21" y1="15" y2="21"/><line x1="4" x2="9" y1="4" y2="9"/></svg>
+                <span>Bắt đầu đề trộn ngay</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part 3: Flashcards Promo Card -->
+      <div class="flashcard-banner">
+        <div class="flashcard-banner-info">
+          <span class="badge badge-neutral">Bổ trợ • LỊCH-SỬ-ĐẢNG-CUỐI-KÌ-1.doc</span>
+          <h3>Ngân hàng 321 câu Hỏi – Đáp nhanh (Chế độ Flashcard)</h3>
+          <p>File Word 55 trang dạng hỏi – đáp ngắn không có 4 lựa chọn, được chuyển thành bộ thẻ lật Flashcard có tìm kiếm từ khóa và theo dõi tiến độ thuộc bài.</p>
+        </div>
+        <button type="button" class="btn-secondary" id="btnOpenFlashcards">Mở Flashcard Q&amp;A</button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: QUIZ RUNNER ==================== -->
+    <section id="viewQuiz" class="view" hidden>
+      <div class="quiz-header">
+        <div class="quiz-header-left">
+          <button type="button" class="btn-ghost btn-sm" id="btnExitQuiz">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            <span>Thoát</span>
+          </button>
+          <div>
+            <h2 id="quizTitle" class="quiz-title">Đề thi</h2>
+            <div class="quiz-meta" id="quizMeta">Chế độ luyện tập</div>
+          </div>
+        </div>
+
+        <div class="quiz-header-right">
+          <div class="timer-pill" id="quizTimer" aria-live="off">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span id="quizTimerText">00:00</span>
+          </div>
+          <button type="button" class="btn-primary btn-sm" id="btnSubmitQuiz">Nộp bài</button>
+        </div>
+      </div>
+
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="quizProgressBar" style="width: 0%"></div>
+      </div>
+
+      <div class="quiz-layout">
+        <div class="quiz-main">
+          <article class="question-card" id="questionCard">
+            <div class="question-card-top">
+              <div class="q-badges">
+                <span class="badge badge-primary" id="qCounter">Câu 1 / 40</span>
+                <span class="badge badge-neutral" id="qSourceBadge">Nguồn</span>
+              </div>
+              <button type="button" class="btn-flag" id="btnFlagQuestion" aria-pressed="false">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg>
+                <span>Đánh dấu</span>
+              </button>
+            </div>
+
+            <h3 class="question-text" id="qText">Nội dung câu hỏi...</h3>
+
+            <div class="options-list" id="optionsList" role="radiogroup" aria-label="Các lựa chọn trả lời">
+              <!-- Options rendered by app.js -->
+            </div>
+
+            <div class="feedback-box" id="feedbackBox" hidden>
+              <!-- Practice mode instant feedback -->
+            </div>
+
+            <div class="question-nav-bar">
+              <button type="button" class="btn-secondary" id="btnPrevQ">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                <span>Câu trước</span>
+              </button>
+              <span class="kbd-hint">Phím tắt: A–D hoặc 1–4 để chọn • ← / → để chuyển câu</span>
+              <button type="button" class="btn-primary" id="btnNextQ">
+                <span>Câu tiếp</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <aside class="quiz-sidebar">
+          <div class="sidebar-card">
+            <div class="sidebar-header">
+              <h4>Danh sách câu hỏi</h4>
+              <span class="sidebar-sub" id="sidebarAnswered">0 / 40 đã chọn</span>
+            </div>
+            <div class="q-grid" id="questionGrid">
+              <!-- Number tiles rendered by app.js -->
+            </div>
+            <div class="grid-legend">
+              <span><i class="dot dot-current"></i>Đang xem</span>
+              <span><i class="dot dot-answered"></i>Đã làm</span>
+              <span><i class="dot dot-flagged"></i>Đánh dấu</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: RESULTS ==================== -->
+    <section id="viewResult" class="view" hidden>
+      <div class="result-hero">
+        <div class="result-score-ring">
+          <div class="result-score-num" id="resScore10">0.0</div>
+          <div class="result-score-sub">Thang điểm 10</div>
+        </div>
+        <div class="result-summary">
+          <span class="badge badge-primary" id="resModeBadge">Hoàn thành</span>
+          <h2 id="resTitle">Kết quả bài làm</h2>
+          <div class="result-metrics">
+            <div class="metric"><strong id="resCorrect">0</strong><span>Câu đúng</span></div>
+            <div class="metric"><strong id="resWrong">0</strong><span>Câu sai</span></div>
+            <div class="metric"><strong id="resSkipped">0</strong><span>Chưa chọn</span></div>
+            <div class="metric"><strong id="resTime">00:00</strong><span>Thời gian</span></div>
+          </div>
+          <div class="result-actions">
+            <button type="button" class="btn-primary" id="btnRetryWrongSession" hidden>Làm lại các câu sai</button>
+            <button type="button" class="btn-secondary" id="btnRetakeQuiz">Làm lại đề này</button>
+            <button type="button" class="btn-ghost" id="btnBackHomeFromResult">Về trang chủ</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="resSectionBreakdown" class="breakdown-card" hidden>
+        <h3>Phân tích điểm theo từng Section</h3>
+        <div class="breakdown-list" id="resBreakdownList"></div>
+      </div>
+
+      <div class="review-header">
+        <h3>Xem lại chi tiết đáp án</h3>
+        <div class="pill-group" id="reviewFilterPills">
+          <button type="button" class="pill active" data-filter="all">Tất cả</button>
+          <button type="button" class="pill" data-filter="wrong">Chỉ câu sai / bỏ trống</button>
+          <button type="button" class="pill" data-filter="flagged">Đã đánh dấu</button>
+        </div>
+      </div>
+
+      <div class="review-list" id="reviewList">
+        <!-- Rendered by app.js -->
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: FLASHCARDS ==================== -->
+    <section id="viewFlashcards" class="view" hidden>
+      <div class="fc-header">
+        <div>
+          <span class="badge badge-neutral">LỊCH-SỬ-ĐẢNG-CUỐI-KÌ-1.doc</span>
+          <h2>Ngân hàng Flashcard Hỏi – Đáp</h2>
+          <p class="hero-desc" style="margin-top: 0.25rem;">Nhấn vào thẻ (hoặc phím <strong>Space</strong>) để lật xem đáp án. Dùng phím <strong>← / →</strong> để chuyển thẻ.</p>
+        </div>
+        <button type="button" class="btn-ghost btn-sm" id="btnBackHomeFromFc">Về trang chủ</button>
+      </div>
+
+      <div class="fc-controls">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="fcSearchInput" placeholder="Tìm nhanh từ khóa (vd: Điện Biên Phủ, Đại hội VI, 1945...)" />
+        </div>
+        <div class="pill-group" id="fcFilterPills">
+          <button type="button" class="pill active" data-fc-filter="all">Tất cả (<span id="fcCountAll">0</span>)</button>
+          <button type="button" class="pill" data-fc-filter="unmastered">Chưa thuộc (<span id="fcCountUnmastered">0</span>)</button>
+          <button type="button" class="pill" data-fc-filter="mastered">Đã thuộc (<span id="fcCountMastered">0</span>)</button>
+        </div>
+        <button type="button" class="btn-secondary btn-sm" id="btnFcShuffle">Xáo thẻ</button>
+      </div>
+
+      <div class="fc-stage" id="fcStage">
+        <button type="button" class="fc-card" id="fcCard" aria-label="Lật thẻ câu hỏi">
+          <div class="fc-card-top">
+            <span class="badge badge-primary" id="fcCounter">Thẻ 1 / 321</span>
+            <span class="fc-side-label" id="fcSideLabel">CÂU HỎI — Nhấn để xem đáp án</span>
+          </div>
+          <div class="fc-body" id="fcBody">...</div>
+          <div class="fc-answer" id="fcAnswer" hidden>
+            <div class="fc-answer-label">Đáp án</div>
+            <div class="fc-answer-text" id="fcAnswerText">...</div>
+          </div>
+        </button>
+
+        <div class="fc-actions">
+          <button type="button" class="btn-secondary" id="btnFcPrev">← Thẻ trước</button>
+          <button type="button" class="btn-success" id="btnFcToggleMastered">Đánh dấu đã thuộc</button>
+          <button type="button" class="btn-primary" id="btnFcNext">Thẻ tiếp →</button>
+        </div>
+      </div>
+
+      <div class="fc-list-wrap">
+        <h3>Danh sách tra cứu nhanh (<span id="fcFilteredCount">0</span> câu)</h3>
+        <div class="fc-list" id="fcList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Dữ liệu trích xuất từ 6 file đề thi SP1039 &amp; SP1009 • Tiến độ lưu tự động trên trình duyệt.</span>
+    </div>
+  </footer>
+
+  <script src="quizData.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
